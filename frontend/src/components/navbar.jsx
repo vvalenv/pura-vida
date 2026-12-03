@@ -19,7 +19,7 @@ export const Navbar = () => {
                 <Link to="/experiencias">Experiencias</Link>
                 <Link to="/nosotros">Nosotros</Link>
                 <Link to="/#ubicacion">Ubicación</Link>
-                <Link to="#reservas" className="link-reserva">Reserva ahora</Link>
+                <Link to="/hospedajes/casas" className="link-reserva">Reserva ahora</Link>
             </nav>
             <button className={`hamburger ${isMenuOpen ? "active" : ""}`} onClick={toggleMenu} aria-label="Menu">
                 <span className="bar"></span>

@@ -9,14 +9,17 @@ router.get('/', async (req, res) => {
     // 1) Casas + detalles + precio "desde"
     const [units] = await pool.query(`
       SELECT u.id, u.name, u.slug, u.summary, u.description,
-         u.capacity, u.min_guests, u.min_nights,
-         u.base_price AS price_from,
-         h.rooms, h.bathroom_type
-        FROM units u
-        JOIN properties p ON p.id = u.property_id AND p.type = 'casa'
-        LEFT JOIN house_details h ON h.unit_id = u.id
-        WHERE u.active = 1
-        ORDER BY u.sort_order, u.id
+      u.capacity, u.min_guests, u.min_nights,
+      COALESCE(
+        (SELECT MIN(r.price_per_night) FROM rates r
+          WHERE r.unit_id = u.id AND r.date_to > CURDATE()),
+          u.base_price) AS price_from,
+      h.rooms, h.bathroom_type
+      FROM units u
+      JOIN properties p ON p.id = u.property_id AND p.type = 'casa'
+      LEFT JOIN house_details h ON h.unit_id = u.id
+      WHERE u.active = 1
+      ORDER BY u.sort_order, u.id
     `);
 
     if (units.length === 0) return res.json([]);
@@ -32,14 +35,27 @@ router.get('/', async (req, res) => {
       [ids]
     );
 
-    // 3) Imágenes de todas las casas en una sola consulta
+   if (!ids.length) return [];
+
     const [images] = await pool.query(
-      `SELECT unit_id, url, alt
-       FROM unit_images
-       WHERE unit_id IN (?)
-       ORDER BY sort_order`,
+      `SELECT unit_id, url, alt, type, thumbnail_url, is_cover
+      FROM unit_images
+      WHERE unit_id IN (?)
+      ORDER BY unit_id, is_cover DESC, sort_order`,
       [ids]
     );
+
+    const imagesByUnit = {};
+    for (const img of images) {
+      (imagesByUnit[img.unit_id] ??= []).push(img);
+    }
+
+    const result = units.map(u => ({
+      ...u,
+      images: imagesByUnit[u.id] ?? [],
+    }));
+
+    res.json(result);
 
     // 4) Armar el JSON final (mysql2 devuelve DECIMAL como texto, por eso Number)
     const casas = units.map((u) => ({
@@ -50,7 +66,13 @@ router.get('/', async (req, res) => {
         .map((a) => ({ name: a.name, icon: a.icon, is_highlight: Boolean(a.is_highlight) })),
       images: images
         .filter((i) => i.unit_id === u.id)
-        .map((i) => ({ url: i.url, alt: i.alt })),
+        .map((i) => ({
+          url: i.url,
+          alt: i.alt,
+          type: i.type,
+          thumbnail_url: i.thumbnail_url,
+          is_cover: Boolean(i.is_cover),
+        })),
     }));
 
     res.json(casas);

@@ -2,8 +2,11 @@ import '../styles/footer.css'
 import { Link } from "react-router-dom";
 import logo from "../assets/logos/logo1.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faInstagram, faSquareFacebook } from "@fortawesome/free-brands-svg-icons"
+import { faInstagram, faSquareFacebook } from "@fortawesome/free-brands-svg-icons";
+import { faArrowRightFromBracket } from "@fortawesome/free-solid-svg-icons";
+import { useAuth } from "../context/authcontext";
 export const Footer = () => {
+    const { user, cargando, logout } = useAuth();
     return (
         <footer>
             <div className='content-footer'>
@@ -17,7 +20,18 @@ export const Footer = () => {
                 <div className='content-footer-cont2'>
                     <div className='content-footer-links'>
                         <Link to="#contacto">Contacto</Link>
-                        <Link to="/login">Inicia sesion</Link>
+                        {}
+                        {!cargando && (
+                            user ? (
+                            <>
+                                <span>{user.full_name || user.user_name}</span>
+                                {user.role === "admin" && <Link to="/admin">Panel</Link>}
+                                <button onClick={logout} className='button-logout'><FontAwesomeIcon icon={faArrowRightFromBracket} /></button>
+                            </>
+                            ) : (
+                            <Link to="/login">Iniciar sesión</Link>
+                            )
+                        )}
                         <Link to="#voluntariado">Voluntariado</Link>
                     </div>
                 </div>

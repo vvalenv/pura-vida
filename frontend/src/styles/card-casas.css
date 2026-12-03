@@ -192,9 +192,58 @@
     font-size: 0.8rem; 
     min-height: 2.5rem; 
 }
+.gallery-main img,
+.gallery-main video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.gallery-thumbs button {
+  flex: 0 0 72px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+
+.gallery-thumbs button.active { 
+  border-color: #1a1a1a; 
+}
+
+.gallery-thumbs img {
+  width: 100%;
+  height: 56px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
 
 /* ================= TABLET (≥ 700px): 2 columnas ================= */
 @media (min-width: 700px) {
+
+  .gallery-thumbs button { 
+    flex-basis: 96px; 
+  }
+  .gallery-thumbs img { 
+    height: 72px; 
+  }
+
   .casa-barra div { 
     flex: 0 0 auto; 
     padding: 0.8rem 1.5rem; 
@@ -267,10 +316,17 @@
     width: 350px;
   }
 
-  /* Fotos: dos apiladas, como en el diseño */
-  .fotos-lista { flex-direction: column; overflow: visible; scroll-snap-type: none; }
-  .fotos-lista img { flex: none; width: 100%; aspect-ratio: 3 / 4; }
-  .fotos-lista img:nth-child(n+3) { display: none; }
+  .gallery-modal {
+    width: 70%;
+    max-width: 700px;
+  }
+
+  .gallery-scroll img {
+    max-height: 400px;
+    object-fit: cover;
+    margin: auto;
+  }
+  
   .btn-galeria { font-size: 0.75rem; }
 
   .precio { font-size: 3.5rem; }
