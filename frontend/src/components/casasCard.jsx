@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { iconoPara } from '../functions/iconos.js';
 import '../styles/card-casas.css';
+
 
 const formatoPrecio = new Intl.NumberFormat('es-AR', {
   style: 'currency',
@@ -19,9 +20,16 @@ export default function CasaCard({ casa }) {
   const [huespedes, setHuespedes] = useState(
     Math.max(casa.min_guests, Math.min(2, casa.capacity))
   );
+  const dialogRef = useRef(null);
+  const abrirGaleria = () => dialogRef.current?.showModal();
+  const cerrarGaleria = () => dialogRef.current?.close();
 
-  // Datos derivados de la base
-  const destacadas = casa.amenities.filter((a) => a.is_highlight);
+  // Si en las primeras posiciones hay un video, no lo uses como foto de la portada
+  const imagenes = casa.images ?? [];
+  const amenities = casa.amenities ?? [];
+
+  const fotos = imagenes.filter((i) => i.type !== 'video').slice(0, 2);
+  const destacadas = amenities.filter((a) => a.is_highlight);
   const parrafos = casa.description.split('\n\n');
   const personas =
     casa.min_guests === casa.capacity
@@ -31,11 +39,39 @@ export default function CasaCard({ casa }) {
     { length: casa.capacity - casa.min_guests + 1 },
     (_, i) => casa.min_guests + i
   );
-  const fotos = casa.images.slice(0, 2);
 
   const buscar = () => {
     // TODO: GET /api/casas/${casa.slug}/disponibilidad?llegada=&salida=&huespedes=
     console.log({ casa: casa.slug, llegada, salida, huespedes });
+  };
+
+  function addDaysToDateInput(dateStr, daysToAdd) {
+    if (!dateStr) return "";
+
+    const [year, month, day] = dateStr.split("-").map(Number);
+    // Creamos la fecha en hora local para evitar desfases por zona horaria
+    const date = new Date(year, month - 1, day);
+    date.setDate(date.getDate() + Number(daysToAdd || 0));
+
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, "0");
+    const dd = String(date.getDate()).padStart(2, "0");
+
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  const minNights = Number(casa?.min_nights) || 1;
+  const minSalida = llegada ? addDaysToDateInput(llegada, minNights) : hoy;
+
+  const handleLlegadaChange = (e) => {
+    const nuevaLlegada = e.target.value;
+    setLlegada(nuevaLlegada);
+
+    if (nuevaLlegada) {
+      const nuevaMinSalida = addDaysToDateInput(nuevaLlegada, minNights);
+      if (!salida || salida < nuevaMinSalida) {
+        setSalida(nuevaMinSalida);
+      }
+    }
   };
 
   return (
@@ -73,8 +109,11 @@ export default function CasaCard({ casa }) {
         {/* Fotos */}
         <div className="casa-fotos">
           {fotos.map((f) => <img key={f.url} src={f.url} alt={f.alt ?? casa.name} />)}
-          {/* TODO: abrir galería completa (modal) con casa.images */}
-          {fotos.length > 0 && <button type="button" className="btn-galeria">VER GALERÍA</button>}
+          {imagenes.length > 0 && (
+            <button type="button" className="btn-galeria" onClick={abrirGaleria}>
+              VER GALERÍA
+            </button>
+          )}
         </div>
 
         {/* Buscador */}
@@ -89,11 +128,22 @@ export default function CasaCard({ casa }) {
           <div className="campos">
             <label>
               LLEGADA
-              <input type="date" min={hoy} value={llegada} onChange={(e) => setLlegada(e.target.value)} />
+              <input
+                type="date"
+                min={hoy}
+                value={llegada}
+                onChange={handleLlegadaChange}
+              />
             </label>
             <label>
               SALIDA
-              <input type="date" min={llegada || hoy} value={salida} onChange={(e) => setSalida(e.target.value)} />
+              <input
+                type="date"
+                min={minSalida}
+                disabled={!llegada}
+                value={salida}
+                onChange={(e) => setSalida(e.target.value)}
+              />
             </label>
             <label className="campo-ancho">
               HUÉSPEDES
@@ -106,11 +156,31 @@ export default function CasaCard({ casa }) {
           </div>
 
           <button type="button" className="btn-buscar" onClick={buscar}>BUSCAR DISPONIBILIDAD</button>
-            <a className="btn-whatsapp" href="https://wa.me/5492235231465" target="_blank" rel="noreferrer">
+            <a className="btn-whatsapp" href="https://wa.me/5492235281095" target="_blank" rel="noreferrer">
               CONSULTAR POR WHATSAPP
             </a>
         </aside>
       </div>
+       <dialog
+        ref={dialogRef}
+        className="gallery-modal"
+        onClick={(e) => e.target === dialogRef.current && cerrarGaleria()}
+      >
+        <div className="gallery-modal-header">
+          <h3>{casa.name}</h3>
+          <button type="button" onClick={cerrarGaleria} aria-label="Cerrar">✕</button>
+        </div>
+
+        <div className="gallery-scroll">
+          {imagenes.map((img) =>
+            img.type === 'video' ? (
+              <video key={img.url} src={img.url} controls poster={img.thumbnail_url ?? undefined} />
+            ) : (
+              <img key={img.url} src={img.url} alt={img.alt ?? casa.name} loading="lazy" />
+            )
+          )}
+        </div>
+      </dialog>
     </article>
   );
 }

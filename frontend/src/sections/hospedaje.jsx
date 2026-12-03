@@ -27,6 +27,7 @@ export const Hospedaje = () => {
                 btnText="Ver habitaciones disponibles"
                 style2="olive"
                 link="/hospedajes/hostel"
+                disabled
                 />
                 <Card2 title="Caravana"
                 img={caravana}
@@ -35,6 +36,7 @@ export const Hospedaje = () => {
                 just="left"
                 style2="olive"
                 link="/hospedajes/caravana" 
+                disabled
                 />
             </section>
         </main>

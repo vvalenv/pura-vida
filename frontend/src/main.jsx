@@ -4,13 +4,16 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles/index.css';
 import { AuthProvider } from './context/authcontext.jsx';
+import { NoticeProvider } from './context/NoticeContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
+        <AuthProvider>
+          <NoticeProvider>
+            <App />
+          </NoticeProvider>
+        </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

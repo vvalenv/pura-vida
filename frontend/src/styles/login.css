@@ -62,3 +62,8 @@
   outline: 2px solid var(--olive);
   outline-offset: 2px;
 }
+.button-logout {
+  background-color: transparent;
+  color: var(--cream);
+  font-size: 1.2em;
+}

@@ -27,6 +27,9 @@
 .surf-section2 {
     grid-row: fila-2;
 }
+.surf-section2 .hero-content {
+    padding: 1em 1.5em;
+}
 .content-surf-section2 {
     display: flex;
     flex-direction: column;
@@ -41,4 +44,241 @@
 }
 .title-surf span {
     display: block;
+}
+.content-profes-surf {
+    margin-top: 1.5em;
+}
+.content-surf-section2-equipo p {
+    margin-bottom: 0;
+}
+.content-surf-section2-equipo {
+    padding-bottom: 2em;
+    border-bottom: 1px solid var(--brown);
+}
+.content-surf-section2-desc {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+.content-profes-surf {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.profes-surf {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 1em;
+    background-color: var(--white);
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.632);
+}
+.profes-surf-img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+}
+.profes-surf-text h4 {
+    margin-top: 10px;
+}
+.profes-surf-text ul {
+    list-style-image: url('../assets/icons/check.png');
+    list-style-position: inside;
+    padding-left: 0;
+}
+.profes-surf-text ul li {
+    line-height: 1.8;
+}
+.profes-surf-text ul li::marker {
+    font-size: 0.6rem;
+}
+.content-surf-section2-desc-text {
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--brown);
+}
+.content-surf-section2-desc-list ul {
+    list-style-position: inside;
+    padding-left: 0;
+}
+.content-surf-section2-desc-list ul li {
+    font-size: 1.1rem;
+}
+.content-surf-section2-desc-list ul::marker {
+    font-size: 0.6rem;
+}
+.li-percha {
+    list-style-image: url('../assets/icons/checkroom.png');
+}
+.li-reloj {
+    list-style-image: url('../assets/icons/clock.png');
+}
+.li-estrellas {
+    list-style-image: url('../assets/icons/stars.png');
+}
+.li-grupo {
+    list-style-image: url('../assets/icons/groups.png');
+}
+.li-marea {
+    list-style-image: url('../assets/icons/waves.png');
+}
+
+.surf-section3 {
+    background-color: var(--cream);
+    padding: 1rem 1.5rem 1rem;
+}
+.content-surf-section3 {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+.p-top-surf3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--olive);
+}
+
+/* Reusa .title-surf, solo cambia color, tamaño y margen en esta sección */
+.surf-section3 .title-surf {
+    margin: 0 0 1.5rem;
+    font-size: 3rem;
+    font-family: var(--font-display);
+    color: var(--olive);
+}
+
+/* ---------- Pestañas ---------- */
+.surf-tabs {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.surf-tab {
+    flex: 1;
+    min-height: 2.75rem;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--red);
+    background-color: transparent;
+    color: var(--red);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.surf-tab:hover {
+    background-color: rgba(194, 87, 11, 0.1);
+}
+.surf-tab[aria-selected="true"] {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+/* ---------- Horarios ---------- */
+.surf-slots {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.surf-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1.25rem 1rem;
+    border: 2px solid transparent;
+    background-color: var(--white);
+    color: #000;
+    text-align: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.surf-slot:hover {
+    transform: translateY(-2px);
+}
+
+.surf-slot[aria-pressed="true"] {
+    border-color: var(--red);
+    background-color: #d8d5cb;
+}
+
+.surf-slot-time {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.surf-slot-note {
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+/* ---------- Nota ---------- */
+.surf-note {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--white);
+    color: #000;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    text-align: center;
+}
+
+/* Foco visible para teclado */
+.surf-tab:focus-visible,
+.surf-slot:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .content-profes-surf {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    .desc-profe-surf {
+        width: 85%;
+        font-size: 1.2rem;
+    }
+    .content-surf-section2-desc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .content-surf-section2-desc-text {
+        border-right: 1px solid var(--brown);
+        padding-right: 1em;
+        border-bottom: none;
+    }
+    .content-surf-section2-desc-text p {
+        font-size: 1.2rem;
+    }
+    .content-surf-section2-desc-list {
+        padding: 0 2em;
+    }
+    .surf-tab {
+        flex: 0 0 auto;
+        min-width: 8rem;
+    }
+    .surf-slots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .surf-slot {
+        padding: 1.75rem 1rem;
+    }
+    .surf-slot-note,
+    .surf-note {
+        font-size: 1rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .surf-tab,
+    .surf-slot {
+        transition: none;
+    }
+
+    .surf-slot:hover {
+        transform: none;
+    }
 }
