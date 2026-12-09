@@ -5,7 +5,7 @@
     grid-template-rows: [fila-1] 85vh [fila-2] auto [fila-3];
 }
 .casas-section1 {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/services/fondocasas.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/services/fondocasas.webp');
     background-size: cover;
     background-position: center;
     height: 100%;

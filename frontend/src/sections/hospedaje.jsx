@@ -1,8 +1,8 @@
 import '../styles/main-hospedaje.css'
 import { Card2 } from '../components/articles'
-import casasPrivadas from '../assets/services/casasp.jpg';
-import hotelPlaya from '../assets/services/hotelp.jpg';
-import caravana from '../assets/services/caravana.jpg';
+import casasPrivadas from '../assets/services/casasp.webp';
+import hotelPlaya from '../assets/services/hotelp.webp';
+import caravana from '../assets/services/caravana.webp';
 export const Hospedaje = () => {
     return (
         <main className="main-hospedaje">

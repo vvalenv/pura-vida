@@ -1,10 +1,10 @@
 import '../styles/main-nosotros.css'
-import foto1 from '../assets/services/gallery1.jpg'
-import foto2 from '../assets/services/gallery2.jpg'
-import foto3 from '../assets/services/gallery3.jpg'
-import foto4 from '../assets/services/gallery4.jpg'
-import foto5 from '../assets/services/gallery5.jpg'
-import foto6 from '../assets/services/gallery6.jpg'
+import foto1 from '../assets/services/gallery1.webp'
+import foto2 from '../assets/services/gallery2.webp'
+import foto3 from '../assets/services/gallery3.webp'
+import foto4 from '../assets/services/gallery4.webp'
+import foto5 from '../assets/services/gallery5.webp'
+import foto6 from '../assets/services/gallery6.webp'
 
 const fotos = [
   { src: foto1, alt: 'Atardecer frente al mar desde el deck' },
