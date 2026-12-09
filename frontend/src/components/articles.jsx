@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Keyboard } from "swiper/modules";
-import swiper1 from "../assets/services/barra.jpg";
-import swiper2 from "../assets/services/desayuno.jpg";
-import swiper3 from "../assets/services/bar.jpg";
+import swiper1 from "../assets/services/barra.webp";
+import swiper2 from "../assets/services/desayuno.webp";
+import swiper3 from "../assets/services/bar.webp";
 import '../styles/components.css'
 import "swiper/css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

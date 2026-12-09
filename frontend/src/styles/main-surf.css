@@ -4,7 +4,7 @@
     grid-template-rows: [fila-1] 85vh [fila-2] auto [fila-3];
 }
 .surf-section1 {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/fondo-surf.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/fondo-surf.webp');
     background-size: cover;
     background-position: center;
     height: 100%;

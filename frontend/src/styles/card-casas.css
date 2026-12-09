@@ -7,6 +7,47 @@
     padding: 3rem 1rem; 
 }
 
+/* Estilos NUEVOS para agregar al final de src/styles/card-casas.css
+   (notas de precio, adicionales, selector de huéspedes y cartel de disponibilidad).
+   Usan variables con valor de respaldo, así funcionan aunque no existan en tu CSS. */
+
+.nota { font-size: 0.8rem; line-height: 1.4; margin: 0.35rem 0; color: #555; }
+.extra-grupo { font-size: 0.85rem; font-weight: 600; color: var(--azul, #1f6585); margin: 0 0 1rem; }
+
+/* Selector de huéspedes (botón + panel con contadores) */
+.huespedes { grid-column: 1 / -1; border-top: 1px solid #c9b99d; }
+.huespedes-btn {
+  display: flex; flex-direction: column; align-items: flex-start; width: 100%;
+  background: transparent; border: 0; font: inherit; text-align: left;
+  padding: 0.6rem; min-height: 3.2rem; cursor: pointer;
+}
+.huespedes-btn .etiqueta { font-size: 0.7rem; letter-spacing: 0.05em; }
+.huespedes-btn .valor { font-size: 1rem; padding-top: 0.2rem; }
+.huespedes-panel { padding: 0.3rem 0.6rem 0.8rem; border-top: 1px dashed #c9b99d; }
+.fila-huesped { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; }
+.fila-huesped strong { display: block; font-size: 0.9rem; }
+.fila-huesped small, .tope { font-size: 0.75rem; color: #666; }
+.stepper { display: flex; align-items: center; gap: 0.8rem; }
+.stepper span { min-width: 1.2rem; text-align: center; }
+.stepper button {
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1px solid var(--azul, #1f6585); background: #fff; color: var(--azul, #1f6585);
+  font-size: 1.2rem; cursor: pointer;
+}
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+
+/* Cartel de disponibilidad y total */
+.btn-buscar:disabled { opacity: 0.6; cursor: wait; }
+.aviso { margin-top: 1rem; padding: 0.9rem 1rem; border-left: 4px solid #999; background: #f0ece4; font-size: 0.9rem; }
+.aviso-titulo { margin: 0; font-weight: 600; }
+.aviso-disponible { border-color: #2e7d32; background: #eaf5ea; color: #1b4d1e; }
+.aviso-no-disponible, .aviso-error { border-color: #b3261e; background: #fbeaea; color: #7a1a15; }
+.aviso-detalle { margin: 0.8rem 0 0; }
+.aviso-detalle div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; font-size: 0.85rem; }
+.aviso-detalle dt { margin: 0; }
+.aviso-detalle dd { margin: 0; white-space: nowrap; }
+.aviso-detalle .aviso-total { border-top: 1px solid rgba(0, 0, 0, 0.2); margin-top: 0.4rem; padding-top: 0.6rem; font-size: 1.05rem; font-weight: 700; }
+
 /* ---------- Barra: capacidad / ambientes / baño ---------- */
 .casa-barra { 
     background: var(--blue); 

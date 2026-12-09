@@ -4,10 +4,10 @@ import { useRef } from 'react';
 import surfIcon from '../assets/icons/surfing.png'
 import yogaIcon from '../assets/icons/yoga.png'
 import wavesIcon from '../assets/icons/olas.png'
-import gastronomia from '../assets/services/gastronomia.jpg'
-import surf from '../assets/services/surf.jpg'
-import yoga from '../assets/services/yoga.jpg'
-import otras from '../assets/services/otras.jpg'
+import gastronomia from '../assets/services/gastronomia.webp'
+import surf from '../assets/services/surf.webp'
+import yoga from '../assets/services/yoga.webp'
+import otras from '../assets/services/otras.webp'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBellConcierge, faCalendarDays, faClock, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
@@ -74,12 +74,14 @@ export const Hero = () => {
                         <div className='card3-container'>
                             <img src={yogaIcon} alt="Yoga" className='card3-icon'/>
                             <Card3 title="Yoga"
-                            img={yoga} />
+                            img={yoga}
+                            link="https://wa.me/5491159816972?text=Hola! Quiero consultar por las clases de yoga en Playa Pura Vida" />
                         </div>
                         <div className='card3-container card3-center'>
                             <img src={wavesIcon} alt="Olas" className='card3-icon'/>
                             <Card3 title="Otras actividades"
-                            img={otras} />
+                            img={otras} 
+                            link="/experiencias" />
                         </div>
                     </div>
                 </div>
