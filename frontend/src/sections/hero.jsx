@@ -97,13 +97,13 @@ export const Hero = () => {
                     <h2 className='card2-title'>Preguntas frecuentes</h2>
                     <article className="art-FAQ">
                         <Acordion title={<><FontAwesomeIcon icon={faClock} className='accordion-icon'/> ¿Cuales son los horarios de check-in check-out?</>}
-                        content="Abrimos todos los dias de 10AM a 12AM (horario de verano). Durante ese horario se puede realizar el check-in y check-out."/>
+                        content="🕑 Check-in: 14 hs 🕚 Check-out: 11 hs"/>
                         <Acordion title={<><FontAwesomeIcon icon={faLocationDot} className='accordion-icon'/> ¿Cual es la ubicacion?</>}
                         content="Estamos en ruta 11 y calle 461, frente al acceso al barrio San Patricio, Mar Del Plata."/>
                         <Acordion title={<><FontAwesomeIcon icon={faBellConcierge} className='accordion-icon'/> ¿Que servicios ofrecen?</>}
                         content="Contamos con wifi en todo el lugar, estacionamiento privado, restaurante donde ofrecemos comida casera, bebidas naturales y cervezas artesanales. Contamos ademas con casas privadas y hotel, y ademas contamos con escuela de surf y clases de yoga."/>
                         <Acordion title={<><FontAwesomeIcon icon={faCalendarDays} className='accordion-icon'/> ¿Se pueden consultar fechas para reservar los servicios?</>}
-                        content="Si, se pueden consultar fechas para cada uno de los servicios que ofrecemos, tenemos en este sitio secciones para consultar para hospedajes, clases de surf y de yoga."/>
+                        content="Si, se pueden consultar fechas para cada uno de los servicios que ofrecemos, tenemos en este sitio secciones para consultar hospedajes, clases de surf y de yoga."/>
                     </article>
                 </div>
             </section>

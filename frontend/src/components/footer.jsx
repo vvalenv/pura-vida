@@ -19,7 +19,6 @@ export const Footer = () => {
                 </div>
                 <div className='content-footer-cont2'>
                     <div className='content-footer-links'>
-                        <Link to="#contacto">Contacto</Link>
                         {}
                         {!cargando && (
                             user ? (
@@ -32,7 +31,7 @@ export const Footer = () => {
                             <Link to="/login">Iniciar sesión</Link>
                             )
                         )}
-                        <Link to="#voluntariado">Voluntariado</Link>
+                        <Link to="https://wa.me/5491159816972?text=Hola! Quiero consultar por el voluntariado en Playa Pura Vida">Voluntariado</Link>
                     </div>
                 </div>
             </div>
