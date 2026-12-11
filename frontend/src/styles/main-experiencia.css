@@ -28,7 +28,7 @@
 /*seccion 3*/
 .experience-section3 {
     padding: 3em 0;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/services/desayuno.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/services/desayuno.webp');
     background-size: cover;
     background-position: 50% 40%;
 }
