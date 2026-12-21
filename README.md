@@ -22,7 +22,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 Aplicación web full-stack para gestionar propiedades, reservas y pagos desde un panel administrativo, con vista y consulta para reservar.
 
-- **Sitio / Demo:** https://playapuravida.com.ar
+- **Sitio / Demo:** https://puravidamdq.com.ar
 - **Rol:** Desarrollador Full-Stack Freelance
 
 ## Vista previa
@@ -35,8 +35,6 @@ Aplicación web full-stack para gestionar propiedades, reservas y pagos desde un
 - **Backend:** Node.js, Express, `mysql2`
 - **Frontend:** React, Vite, HTML + CSS, JS
 - **Base de datos:** MariaDB / MySQL
-
-## Características principales
 
 ## Características principales
 
