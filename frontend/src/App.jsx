@@ -7,6 +7,8 @@ import { Houses } from './pages/houses.jsx'
 import { Us } from './pages/us.jsx'
 import { Login } from './pages/login.jsx'
 import { Surf } from './pages/surf.jsx'
+import { Admin } from './pages/admin.jsx'
+import { RutaProtegida } from './components/RutaProtegida.jsx'
 import ScrollToHash from './functions/scrolltohash.jsx'
 
 function App() {
@@ -22,6 +24,14 @@ function App() {
         <Route path="/experiencias" element={<Experience />} />
         <Route path="/nosotros" element={<Us />} />
         <Route path="/login" element={<Login />} />
+        <Route
+          path="/admin"
+          element={
+            <RutaProtegida roles={['admin']}>
+              <Admin />
+            </RutaProtegida>
+          }
+        />
       </Routes>
     </>
   )

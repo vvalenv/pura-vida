@@ -5,6 +5,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import authRoutes from "./routes/auth.js";
+import bookingsRoutes from "./routes/bookings.js";
 import router from "./routes/casas.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -37,6 +38,7 @@ app.use(cookieParser());
 // 1. Rutas de API primero
 app.use("/api/auth", authRoutes);
 app.use("/api/casas", router);
+app.use("/api/bookings", bookingsRoutes);
 
 app.get("/.well-known/appspecific/com.chrome.devtools.json", (req, res) =>
   res.sendStatus(204)

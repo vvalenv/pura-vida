@@ -21,9 +21,9 @@ export const Hero = () => {
         <main className="main-hero">
             <section className="hero-section1">
                 <div className="hero-content">
-                    <h1 className="hero-title">Tu refugio de mar y vida simple en Acantilados</h1>
+                    <h1 className="hero-title">Siempre cerca del mar</h1>
                     <button className="btn btn-blue btn-animated" type="button" onClick={scrollToSection}>
-                        <span className="btn-text">Elegí tu espacio</span>
+                        <span className="btn-text">Viví tu experiencia</span>
                     </button>
                 </div>
                 <div className="iconW-d">
@@ -32,15 +32,14 @@ export const Hero = () => {
             </section>
             <section className="hero-section2">
                 <div className="hero-content">
-                    <p className="hero-p-extra">El ritmo de acá</p>
-                    <h2 className="hero-subtitle">Un lugar para bajar el volumen, seguir el sol y volver a conectar con lo esencial.</h2>
-                    <p className="hero-p-subtext">Acá cada día se hace con otro ritmo: mar cerca, comida hecha en casa y gente que llega para sentirse parte.</p>
+                    <h2 className="hero-subtitle">Un lugar para bajar el ritmo, seguir el sol y volver a conectar con lo esencial.</h2>
+                    <p className="hero-p-subtext">Disfrutando lo simple, mar, cocina casera y personas que llegan para sentirse en casa.</p>
                 </div>
             </section>
             <section className="hero-section3" id="section3" ref={section3Ref}>
                 <div className="hero-content2">
-                    <p className="hero-p-extra">Para quedarse</p>
-                    <h2 className="hero-subtitle2">Elegí como querés vivir la costa</h2>
+                    <p className="hero-p-extra">Hospedate con nosotros</p>
+                    <h2 className="hero-subtitle2">Elegí como queres vivir tu experiencia</h2>
                     <div className='div-cards1'>
                         <Card1 title="Casas privadas"
                         img="card-img-casas"

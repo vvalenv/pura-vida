@@ -1,0 +1,204 @@
+.adm {
+  --adm-primario: var(--color-primario, #2f6f5e);
+  --adm-primario-hover: var(--color-primario-oscuro, #24574a);
+  --adm-fondo: var(--color-fondo, #ffffff);
+  --adm-fondo-suave: #f4f7f6;
+  --adm-texto: var(--color-texto, #1f2a27);
+  --adm-borde: var(--color-borde, #d5ddda);
+  --adm-peligro: #b3261e;
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--adm-texto);
+  font-family: inherit;
+}
+
+/* ---------- Formulario ---------- */
+.adm-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--adm-borde);
+  border-radius: 12px;
+  background: var(--adm-fondo);
+}
+.adm-form h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.adm-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+.adm-form input,
+.adm-form select,
+.adm-form textarea {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--adm-borde);
+  border-radius: 8px;
+}
+.adm-form input:focus-visible,
+.adm-form select:focus-visible,
+.adm-form textarea:focus-visible {
+  outline: 2px solid var(--adm-primario);
+  outline-offset: 1px;
+}
+.adm-form-acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.adm-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--adm-peligro);
+}
+
+/* ---------- Botones ---------- */
+.adm-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.8rem;
+  color: inherit;
+  background: var(--adm-fondo);
+  border: 1px solid var(--adm-borde);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.adm-btn:hover { background: var(--adm-fondo-suave); }
+.adm-btn--primario {
+  color: #fff;
+  background: var(--adm-primario);
+  border-color: var(--adm-primario);
+}
+.adm-btn--primario:hover { background: var(--adm-primario-hover); }
+.adm-btn--peligro { color: var(--adm-peligro); border-color: currentColor; }
+
+/* ---------- Tabla (computadora) ---------- */
+.adm-tabla-wrap {
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--adm-fondo);
+  border: 1px solid var(--adm-borde);
+  border-radius: 12px;
+}
+.adm-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.adm-tabla th {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--adm-fondo-suave);
+  border-bottom: 1px solid var(--adm-borde);
+}
+.adm-tabla td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--adm-borde);
+}
+.adm-tabla tbody tr:first-child td { border-top: 0; }
+.adm-tabla tbody tr:hover { background: var(--adm-fondo-suave); }
+
+.adm-nowrap { white-space: nowrap; }
+.adm-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adm-codigo { font-family: ui-monospace, monospace; font-size: 0.85rem; }
+.adm-truncar {
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.adm-acciones { white-space: nowrap; }
+.adm-acciones .adm-btn + .adm-btn { margin-left: 0.4rem; }
+.adm-vacio { padding: 2rem 1rem; text-align: center; opacity: 0.7; }
+
+/* ---------- Estados ---------- */
+.adm-estado {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.adm-estado--pending   { background: #fff3cd; color: #7a5b00; }
+.adm-estado--confirmed { background: #d9f2e3; color: #1b5e3a; }
+.adm-estado--cancelled { background: #f8d7da; color: #842029; }
+.adm-estado--completed { background: #dbe7fb; color: #1c3f7a; }
+.adm-estado--no_show   { background: #e6e6e6; color: #444444; }
+
+/* ---------- Celular y tablet: cada fila pasa a ser una tarjeta ---------- */
+@media (max-width: 900px) {
+  .adm-tabla-wrap {
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+  }
+  /* los encabezados se ocultan a la vista pero siguen disponibles para lectores de pantalla */
+  .adm-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .adm-tabla,
+  .adm-tabla tbody,
+  .adm-tabla tr,
+  .adm-tabla td { display: block; width: 100%; }
+
+  .adm-tabla tr {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    background: var(--adm-fondo);
+    border: 1px solid var(--adm-borde);
+    border-radius: 12px;
+  }
+  .adm-tabla td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.45rem 1rem;
+    text-align: right;
+    border: 0;
+  }
+  .adm-tabla tbody tr:first-child td { border-top: 0; }
+  .adm-tabla td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    opacity: 0.7;
+  }
+  .adm-truncar { max-width: 55vw; }
+  .adm-acciones {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-top: 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--adm-borde);
+  }
+}
